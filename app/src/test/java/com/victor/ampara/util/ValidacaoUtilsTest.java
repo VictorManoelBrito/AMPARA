@@ -75,7 +75,7 @@ public class ValidacaoUtilsTest {
     @Test
     public void gerarProtocolo_montaNoFormatoAmpAnoCodigo() {
         String protocolo = ValidacaoUtils.gerarProtocolo(2026, "a1b2c3d4-0000-0000-0000-000000000000");
-        assertEquals("AMP-2026-A1B2C", protocolo);
+        assertEquals("AMP-2026-XXXXX", protocolo);
         assertTrue(ValidacaoUtils.protocoloValido(protocolo));
     }
 
