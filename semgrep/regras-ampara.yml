@@ -1,0 +1,13 @@
+rules:
+  - id: ampara-execucao-de-comando
+    languages: [java]
+    severity: ERROR
+    message: >-
+      Execução de comando do sistema operacional. Se o comando vier de
+      dados do usuário, permite injeção de comandos (OWASP A03 - Injection).
+    metadata:
+      cwe: "CWE-78: OS Command Injection"
+      owasp: "A03:2021 - Injection"
+    pattern-either:
+      - pattern: Runtime.getRuntime().exec(...)
+      - pattern: new ProcessBuilder(...)
